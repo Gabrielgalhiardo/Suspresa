@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Surpresa!</title>
+</head>
+
+<body>
+    <section id="home">
+        <div id="container_home">
+            <h2>Quando tudo começou?</h2>
+            <div>
+                <input type="text" id="resposta" value="03/08/2024">
+                <button onclick="enviarResposta()">Enviar</button>
+            </div>
+        </div>
+    </section>
+    <section id="lading_page" style="display: none;">
+        <h1>Feliz dia dos namorados!</h1>
+
+        <div id="mensagem1">
+            <img src="fotoLado1.jpeg">
+            <div id="bloco_texto">
+                <p>
+                    Mô, Você me motiva todos os dias.
+                    Você é a luz da minha vida e eu sou tão
+                    grato por ter você ao meu lado!
+                </p>
+            </div>
+            <img src="fotoLado2.jpeg">
+        </div>
+
+        <div id="memorias">
+            <h2>Memórias inesquecíveis</h2>
+            <div id="fotos_memorias">
+                <div>
+                    <img src="foto1.jpeg">
+                    <p class="legenda">Amo sua compania</p>
+                </div>
+                <div>
+                    <img src="foto2.jpeg">
+                    <p class="legenda">Mesmo quando os dois estão com medo, um apoia o outro.</p>
+                </div>
+                <div>
+                    <img src="foto3.jpeg">
+                    <p class="legenda">Amo sua risada!</p>
+                </div>
+                <div>
+                    <img src="foto4.jpeg">
+                    <p class="legenda">Praia é o melhor lugar, mas com você fica perfeito!</p>
+                </div>
+                <div>
+                    <img src="foto5.jpeg">
+                    <p class="legenda">Mesmo cansados e desanimados, nunca desista. Eu te amo!</p>
+                </div>
+                <div>
+                    <img src="foto6.jpeg">
+                    <p class="legenda">Nunca me sinto sozinho quando você está ao meu lado.</p>
+                </div>
+                <div>
+                    <img src="foto7.jpeg">
+                    <p class="legenda">Independente do Resultado, conte comigo!</p>
+                </div>
+                <div>
+                    <img src="foto8.jpeg">
+                    <p class="legenda">Evoluindo Sempre jutos!</p>
+                </div>
+            </div>
+        </div>
+
+        <h2>Nossa Trilha Sonora</h2>
+        <iframe data-testid="embed-iframe" style="border-radius:12px"
+            src="https://open.spotify.com/embed/album/7rItmPh0tZpMKcFXBScaU8?utm_source=generator&si=d2671b0a3f8946cc"
+            width="60%" height="152" frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+        <br>
+        <br>
+
+        <iframe data-testid="embed-iframe" style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/5Dz8nrwQlPLE68WaTEIqY5?utm_source=generator&si=a95ea343fe264052"
+            width="60%" height="152" frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        <br>
+        <br>
+
+        <iframe data-testid="embed-iframe" style="border-radius:12px"
+            src="https://open.spotify.com/embed/track/3vkCueOmm7xQDoJ17W1Pm3?utm_source=generator&si=a9da10177bba421f"
+            width="60%" height="152" frameBorder="0" allowfullscreen=""
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+
+        <br>
+        <br>
+
+        <h2>Estamos juntos à:</h2>
+        <div id="contador">
+            <div id="anosElement">Ano 00</div>
+            <div id="diasElement">Dias 00</div>
+            <div id="horasElement">Horas 00</div>
+            <div id="minutosElement">Minutos 00</div>
+            <div id="segundosElement">Segundos 00</div>
+        </div>
+
+    </section>
+</body>
+<script>
+    function enviarResposta() {
+        let respostaHtml = resposta.value;
+        if (respostaHtml == '03/08/2024') {
+            home.style.display = 'none';
+            lading_page.style.display = 'flex';
+        }
+    }
+
+    function atualizarContador() {
+        const dataInicio = new Date('2024-08-03T00:00:00');
+        const agora = new Date();
+
+        const diferenca = agora - dataInicio;
+
+        const anos = Math.floor(diferenca / (1000 * 60 * 60 * 24 * 365));
+        const dias = Math.floor((diferenca % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
+
+        document.getElementById('anosElement').textContent = `Ano ${anos.toString().padStart(2, '0')}`;
+        document.getElementById('diasElement').textContent = `Dias ${dias.toString().padStart(2, '0')}`;
+        document.getElementById('horasElement').textContent = `Horas ${horas.toString().padStart(2, '0')}`;
+        document.getElementById('minutosElement').textContent = `Minutos ${minutos.toString().padStart(2, '0')}`;
+        document.getElementById('segundosElement').textContent = `Segundos ${segundos.toString().padStart(2, '0')}`;
+    }
+
+    atualizarContador();
+    setInterval(atualizarContador, 1000);
+
+</script>
+
+</html>
